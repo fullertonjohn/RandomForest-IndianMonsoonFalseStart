@@ -1,23 +1,23 @@
 r"""
 data_scraping.py: download and compile every input the notebook reads.
 
-Run once from the repository root, before Final_Project_Notebook.ipynb:
+Run once from the repository root, before notebooks/false_start_prediction.ipynb:
 
-    python data_scraping.py               # raw files are already in data/
-    python data_scraping.py --download    # download the raw data first (several hours)
+    python scripts/data_scraping.py               # raw files are already in data/raw/
+    python scripts/data_scraping.py --download    # download the raw data first (several hours)
 
-Raw data go to data/ and the compiled inputs to prepared_data/:
+Raw data go to data/raw/ and the compiled inputs to data/prepared/:
 
-    prepared_data/project_tables.xlsx
+    data/prepared/project_tables.xlsx
         sheet kerala_onset       official monsoon onset date over Kerala, 1975-2022, read from
                                  two published tables (Pai & Nair 2009 Table 1, "new criteria";
                                  IMD Pune forecasting-system document, Table-2)
         sheet large_scale_daily  one row per day: Delta-TT, Webster-Yang winds and shear,
                                  MJO RMM1/RMM2/amplitude, Nino 3.4 and IOD of the last completed month
-    prepared_data/imd_rain_1deg_daily_1975_2022.nc
+    data/prepared/imd_rain_1deg_daily_1975_2022.nc
         IMD 0.25 deg daily rain averaged to 1 deg cells (rain) and the 30-day rain total
         ending on each day (rain_30d)
-    prepared_data/fields_daily_2p5deg_1975_2022.nc
+    data/prepared/fields_daily_2p5deg_1975_2022.nc
         daily 2.5 deg fields: u850, u200, q850, q700 (NCEP/NCAR Reanalysis 1) and OLR (NOAA)
 
 Data sources
@@ -28,7 +28,7 @@ Data sources
     Nino 3.4 and Dipole Mode Index (IOD), NOAA PSL
     Kerala onset dates: Pai & Nair (2009), J. Earth Syst. Sci. 118:123-135, and IMD Pune
 
-One file has to be saved by hand: Pai & Nair (2009) as data/literature/PaiNair.pdf
+One file has to be saved by hand: Pai & Nair (2009) as data/raw/literature/PaiNair.pdf
 (free PDF: https://www.ias.ac.in/article/fulltext/jess/118/02/0123-0135).
 
 Needs: numpy pandas xarray netCDF4 openpyxl requests pypdf (and imdlib for --download).
@@ -45,8 +45,8 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-DATA_DIR = Path('data')                  # raw data, as downloaded
-PREP_DIR = Path('prepared_data')         # what the notebook reads
+DATA_DIR = Path('data/raw')              # raw data, as downloaded
+PREP_DIR = Path('data/prepared')         # what the notebook reads
 START_YEAR, END_YEAR = 1975, 2022
 YEARS = list(range(START_YEAR, END_YEAR + 1))
 
@@ -411,14 +411,14 @@ def build_large_scale():
 
 
 # =============================================================================
-# 5. Run everything and write prepared_data/
+# 5. Run everything and write data/prepared/
 # =============================================================================
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--download', action='store_true', help='download the raw data into data/ first')
+    parser.add_argument('--download', action='store_true', help='download the raw data into data/raw/ first')
     args = parser.parse_args()
 
-    PREP_DIR.mkdir(exist_ok=True)
+    PREP_DIR.mkdir(parents=True, exist_ok=True)
     if args.download:
         download_all()
 

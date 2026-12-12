@@ -2,7 +2,7 @@
 
 Final project for CLIMATE/SPACE 420 (Machine Learning for Earth and Environmental Sciences), University of Michigan, Fall 2026.
 
-**Report:** [Examining Prediction Efficacy of Random Forest Models on Local False Starts in the Indian Monsoon Season](report/Final_Report.pdf)
+**Report:** [Examining Prediction Efficacy of Random Forest Models on Local False Starts in the Indian Monsoon Season](report/final_report.pdf)
 
 ## Question
 
@@ -29,7 +29,7 @@ Test scores over 6 folds of held-out years (each wet spell forecast once, by a m
 | **Forest: raw weather + anomalies (nested selection)** | **0.281** | **0.151** |
 | One forest per region | 0.275 | 0.152 |
 
-See the [report](report/Final_Report.pdf) for the full discussion.
+See the [report](report/final_report.pdf) for the full discussion.
 
 ## Repository layout
 
@@ -37,15 +37,19 @@ See the [report](report/Final_Report.pdf) for the full discussion.
 .
 ├── README.md
 ├── requirements.txt
-├── data_scraping.py               downloads the raw data and compiles prepared_data/
-├── Final_Project_Notebook.ipynb   labels, clustering, predictors, models, results, figures
-├── prepared_data/
-│   ├── project_tables.xlsx        sheets kerala_onset and large_scale_daily
-│   └── imd_rain_1deg_daily_1975_2022.nc   1° daily rain and 30-day rain totals
-├── notebook_outputs/              result tables and figures written by the notebook
+├── data/
+│   ├── raw/                       raw downloads (not in git; made by the script)
+│   └── prepared/
+│       ├── project_tables.xlsx    sheets kerala_onset and large_scale_daily
+│       └── imd_rain_1deg_daily_1975_2022.nc   1° daily rain and 30-day rain totals
+├── notebooks/
+│   └── false_start_prediction.ipynb   labels, clustering, predictors, models, results, figures
+├── scripts/
+│   └── data_scraping.py           downloads the raw data and compiles data/prepared/
+├── results/                       result tables and figures written by the notebook
 │   └── figures/
 └── report/
-    └── Final_Report.pdf
+    └── final_report.pdf
 ```
 
 ## How to reproduce
@@ -58,16 +62,16 @@ pip install -r requirements.txt
 
 ### Quick start: use the prepared data
 
-`prepared_data/` holds everything the notebook reads except one file that is over GitHub's 100 MB limit:
+`data/prepared/` holds everything the notebook reads except one file that is over GitHub's 100 MB limit:
 
 1. Download `fields_daily_2p5deg_1975_2022.zip` (daily 2.5° u850, u200, q850, q700 and OLR) from the [v1.0 release](../../releases/tag/v1.0) of this repository.
-2. Extract it into `prepared_data/`, so the file sits at `prepared_data/fields_daily_2p5deg_1975_2022.nc`.
-3. Run the notebook top to bottom from the repository root: `jupyter notebook Final_Project_Notebook.ipynb`. It writes to `notebook_outputs/`. Runtime is about one hour, mostly the random-forest grid searches. The outputs saved in the notebook are from the run used for the report.
+2. Extract it into `data/prepared/`, so the file sits at `data/prepared/fields_daily_2p5deg_1975_2022.nc`.
+3. Run the notebook top to bottom: `jupyter notebook notebooks/false_start_prediction.ipynb` (it reads and writes paths relative to `notebooks/`). It writes to `results/`. Runtime is about one hour, mostly the random-forest grid searches. The outputs saved in the notebook are from the run used for the report.
 
 ### Full rebuild from the raw data
 
-1. Save Pai & Nair (2009) by hand as `data/literature/PaiNair.pdf` (free PDF: https://www.ias.ac.in/article/fulltext/jess/118/02/0123-0135). The Kerala onset dates are read from its Table 1.
-2. Run `python data_scraping.py --download`. It downloads the raw data into `data/` (several hours; files that already exist are skipped, so it can be re-run to retry) and rebuilds all of `prepared_data/`, including the fields file. Without `--download` it only compiles the files already in `data/`.
+1. Save Pai & Nair (2009) by hand as `data/raw/literature/PaiNair.pdf` (free PDF: https://www.ias.ac.in/article/fulltext/jess/118/02/0123-0135). The Kerala onset dates are read from its Table 1.
+2. From the repository root, run `python scripts/data_scraping.py --download`. It downloads the raw data into `data/raw/` (several hours; files that already exist are skipped, so it can be re-run to retry) and rebuilds all of `data/prepared/`, including the fields file. Without `--download` it only compiles the files already in `data/raw/`.
 3. Run the notebook as above.
 
 ## Data sources

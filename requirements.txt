@@ -11,7 +11,7 @@ seaborn
 openpyxl
 jupyter
 
-# data_scraping.py (downloads and reads the raw data)
+# scripts/data_scraping.py (downloads and reads the raw data)
 requests
 pypdf
 imdlib
