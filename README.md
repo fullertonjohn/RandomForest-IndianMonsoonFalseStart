@@ -60,8 +60,8 @@ pip install -r requirements.txt
 
 `prepared_data/` holds everything the notebook reads except one file that is over GitHub's 100 MB limit:
 
-1. Download `fields_daily_2p5deg_1975_2022.nc` (about 116 MB, daily 2.5° u850, u200, q850, q700 and OLR) from the [v1.0 release](../../releases/tag/v1.0) of this repository.
-2. Save it as `prepared_data/fields_daily_2p5deg_1975_2022.nc`.
+1. Download `fields_daily_2p5deg_1975_2022.zip` (daily 2.5° u850, u200, q850, q700 and OLR) from the [v1.0 release](../../releases/tag/v1.0) of this repository.
+2. Extract it into `prepared_data/`, so the file sits at `prepared_data/fields_daily_2p5deg_1975_2022.nc`.
 3. Run the notebook top to bottom from the repository root: `jupyter notebook Final_Project_Notebook.ipynb`. It writes to `notebook_outputs/`. Runtime is about one hour, mostly the random-forest grid searches. The outputs saved in the notebook are from the run used for the report.
 
 ### Full rebuild from the raw data
