@@ -1,0 +1,36 @@
+# Raw downloads (re-create with: python data_scraping.py --download)
+data/
+
+# Raw IMD rain files and partial downloads
+*.grd
+*.part
+
+# Over GitHub's 100 MB file limit: download from the v1.0 Release (see README)
+prepared_data/fields_daily_2p5deg_1975_2022.nc
+
+# Intermediate tables the notebook writes (re-created by running it)
+notebook_outputs/onset_labels.csv
+notebook_outputs/wet_spells.csv
+notebook_outputs/spell_predictors_1975_2022.csv
+notebook_outputs/test_predictions.csv
+notebook_outputs/grid_results.csv
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.cdsapirc
+
+# OS / editor / Office clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+~$*

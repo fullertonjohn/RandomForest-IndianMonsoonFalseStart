@@ -1,0 +1,17 @@
+# Notebook
+numpy
+pandas
+xarray
+netCDF4
+scipy
+scikit-learn
+shap
+matplotlib
+seaborn
+openpyxl
+jupyter
+
+# data_scraping.py (downloads and reads the raw data)
+requests
+pypdf
+imdlib
